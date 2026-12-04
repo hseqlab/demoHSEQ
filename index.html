@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSEQLAB · Demo de automatización HSEQ</title>
+<meta name="description" content="Automatización HSEQ dentro de Google Workspace o Microsoft 365, y asesoría en SST, seguridad vial y sistemas integrados de gestión. Holman Moreno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: a controlled-document world. Paper, ink rules, square corners, form headers with código/versión, a log table instead of cards, stamps for approvals. Single theme. */
+:root{
+  --paper:#fbfaf6; --sheet:#ffffff; --ink:#14202c; --muted:#5b6672; --rule:#14202c; --hair:#d6d9d4;
+  --green:#0b6e4f; --hl:#ffe066; --blue:#1d4fa0; --red:#b3262d; --tint:#f1f3ee;
+  --sans:'IBM Plex Sans',system-ui,sans-serif; --cond:'IBM Plex Sans Condensed','IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--cond);font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.005em}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.mono{font-family:var(--mono)}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.doc-head{border-bottom:2px solid var(--rule);background:var(--sheet)}
+.doc-head .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;padding:0}
+.dh-logo{display:flex;align-items:center;gap:10px;padding:12px 18px;border-right:1px solid var(--rule);text-decoration:none}
+.dh-logo svg{width:30px;height:30px}
+.dh-logo b{font-family:var(--cond);font-size:20px;letter-spacing:.06em}
+.dh-logo b span{color:var(--green)}
+.dh-title{display:flex;flex-direction:column;justify-content:center;padding:8px 16px;min-width:0}
+.dh-title strong{font-family:var(--cond);font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+.dh-title small{color:var(--muted);font-size:13px}
+.dh-meta{display:grid;grid-template-columns:auto auto;border-left:1px solid var(--rule);font-family:var(--mono);font-size:12px}
+.dh-meta span{padding:4px 10px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.dh-meta span:nth-child(odd){color:var(--muted);border-right:1px solid var(--hair)}
+.dh-meta span:nth-last-child(-n+2){border-bottom:0}
+@media (max-width:700px){
+  .dh-meta{display:none}
+  .dh-title small{display:none}
+}
+.wa{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--green);color:var(--green)}
+</style>
+<header class="doc-head"><div class="wrap">
+  <a class="dh-logo" href="#inicio" aria-label="HSEQLAB, inicio">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 60 L424 120 V258 C424 352 352 414 256 456 C160 414 88 352 88 258 V120 Z" fill="#14202c" stroke="#0b6e4f" stroke-width="26" stroke-linejoin="round"/><path d="M170 268 L236 334 L346 206" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="206" r="26" fill="#ffe066"/></svg>
+    <b>HSEQ<span>LAB</span></b>
+  </a>
+  <div class="dh-title"><strong>Demostración de automatización HSEQ</strong><small>Asesoría y automatización para pymes · Colombia</small></div>
+  <div class="dh-meta" aria-label="Datos del documento">
+    <span>Código</span><span>HL-DEM-01</span>
+    <span>Versión</span><span>01</span>
+    <span>Fecha</span><span id="doc-date">2026</span>
+  </div>
+</div></header>
+
+<style>
+.hero{padding:48px 0 40px;border-bottom:1px solid var(--hair)}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+@media (min-width:880px){.hero .wrap{grid-template-columns:1.45fr 1fr}}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hero h1{font-size:clamp(36px,6.4vw,60px);margin-top:12px;max-width:16ch}
+.hero .lead{font-size:clamp(18px,2.2vw,20px);margin-top:16px;max-width:54ch}
+.hero .lead + .lead{color:var(--muted);font-size:17px;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn:hover{background:#000}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--tint)}
+.btn svg{width:16px;height:16px}
+
+.carne{background:var(--sheet);border:1px solid var(--rule);display:grid;grid-template-columns:120px 1fr;max-width:420px;box-shadow:6px 6px 0 var(--hair)}
+.carne-head{grid-column:1/-1;border-bottom:1px solid var(--rule);padding:6px 12px;font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;background:var(--tint)}
+.photo{position:relative;border-right:1px solid var(--rule);min-height:170px;background:#e7eae4;display:grid;place-items:center;font-family:var(--cond);font-size:38px;color:#8a948f;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carne-data{padding:12px 14px;display:grid;gap:6px;align-content:start;font-size:14.5px}
+.carne-data small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.carne-data b{font-weight:600}
+</style>
+<section class="hero" id="inicio"><div class="wrap">
+  <div>
+    <p class="kicker">Para responsables de SST, HSEQ y calidad</p>
+    <h1>Que el sistema persiga las fechas, no tú</h1>
+    <p class="lead">Permisos, inspecciones, vencimientos, reportes e indicadores <mark>funcionando solos dentro de tu cuenta de Google o Microsoft 365</mark>. Sin comprar otro software.</p>
+    <p class="lead">Abajo hay un día de trabajo simulado en una empresa ficticia. Dale reproducir y mira qué hace el sistema mientras la gente trabaja.</p>
+    <div class="actions">
+      <button class="btn" type="button" id="hero-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el día simulado</button>
+      <a class="wa" href="https://wa.me/573183118093?text=Hola%20Holman%2C%20vi%20la%20demo%20de%20HSEQLAB%20y%20quiero%20saber%20m%C3%A1s">Escribir por WhatsApp · 318 311 8093</a>
+    </div>
+  </div>
+  <div class="carne" aria-label="Datos de contacto">
+    <div class="carne-head"><span>HSEQLAB</span><span>Asesor</span></div>
+    <div class="photo"><span aria-hidden="true">HM</span><img class="opt" src="foto-holman.jpg" alt="Holman Moreno"></div>
+    <div class="carne-data">
+      <div><small>Nombre</small><b>Holman Moreno</b></div>
+      <div><small>Perfil</small><b>Especialista en Seguridad y Salud en el Trabajo</b></div>
+      <div><small>Experiencia</small><b>Más de 10 años en HSEQ</b></div>
+      <div><small>Licencia</small><b>SST vigente</b></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sim{padding:44px 0 30px}
+.sec-head{display:grid;gap:8px;margin-bottom:18px}
+.sec-head h2{font-size:clamp(28px,4.4vw,40px)}
+.sec-head p{color:var(--muted);max-width:64ch}
+.sec-head p.kicker{max-width:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 16px}
+.ctl{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--sheet);font-weight:600;cursor:pointer;border-radius:2px;display:inline-flex;align-items:center;gap:8px}
+.ctl.main{background:var(--ink);color:#fff}
+.ctl svg{width:14px;height:14px}
+.clock{font-family:var(--mono);font-size:15px;border:1.5px solid var(--ink);padding:9px 12px;background:var(--hl);font-variant-numeric:tabular-nums}
+
+.ind{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:var(--sheet);margin-bottom:16px}
+@media (min-width:760px){.ind{grid-template-columns:repeat(6,1fr)}}
+.ind div{padding:10px 12px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);transition:background .6s}
+.ind b{display:block;font-family:var(--mono);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.ind span{display:block;font-size:12.5px;color:var(--muted);line-height:1.25}
+.ind .flash{background:var(--hl)}
+.ind .em{background:var(--ink);color:#fff}
+.ind .em span{color:#c8d0d8}
+
+.cols{display:grid;gap:16px}
+@media (min-width:960px){.cols{grid-template-columns:1.5fr 1fr;align-items:start}}
+
+.log{border:1px solid var(--rule);background:var(--sheet)}
+.log-head,.row{display:grid;grid-template-columns:64px 150px 1fr;}
+.log-head{border-bottom:2px solid var(--rule);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.log-head span{padding:8px 10px}
+.row{border-bottom:1px solid var(--hair);transition:background .3s,opacity .3s}
+.row:last-child{border-bottom:0}
+.row > *{padding:12px 10px}
+.row .t{font-family:var(--mono);font-weight:600;font-size:14px}
+.row .w b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.row .w small{color:var(--muted);font-size:13px;line-height:1.3;display:block}
+.row .what p{font-size:15.5px}
+.row ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px;font-size:14px}
+.row li{display:flex;gap:8px;align-items:baseline;color:#9aa3ab}
+.row li::before{content:"";width:12px;height:12px;border:1.5px solid currentColor;flex:none;transform:translateY(1px)}
+.row li.on{color:var(--green);font-weight:500}
+.row li.on::before{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 2px #fff}
+.row.pending{opacity:.5}
+.row.active{background:#fffbe6;opacity:1}
+.row.done{opacity:1}
+.row .sys{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:8px}
+.row-mail{display:none;grid-column:1/-1;margin:0 10px 12px;border:1px solid var(--hair);border-left:4px solid var(--green);background:var(--tint);padding:10px 12px;font-size:14.5px}
+.row-mail small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.row-mail b{display:block;margin:2px 0}
+.row-mail p{white-space:pre-line}
+@media (max-width:700px){
+  .log-head{display:none}
+  .row{grid-template-columns:56px 1fr}
+  .row .what{grid-column:1/-1;padding-top:0}
+  .row-mail{display:block}
+}
+
+.inbox{border:1px solid var(--rule);background:var(--sheet);position:sticky;top:12px}
+.inbox-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid var(--rule);font-weight:600}
+.inbox-head span{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+.mails{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}
+.mails li{padding:10px 14px;border-bottom:1px solid var(--hair)}
+.mails li{transition:background 1s}
+.mails li.new{background:#fff3b0}
+.m-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.m-top b{color:var(--ink);font-weight:600}
+.m-subj{font-weight:600;font-size:15px;margin-top:2px}
+.m-body{font-size:14.5px;white-space:pre-line;margin-top:6px;color:#2c3945}
+.mails li:not(:first-child) .m-body{display:none}
+.empty{padding:16px 14px;color:var(--muted);font-size:15px}
+.inbox-foot{padding:8px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--hair);background:var(--tint)}
+@media (max-width:959px){.inbox{position:static}}
+@media (max-width:700px){.inbox{display:none}}
+</style>
+<section class="sim" id="simulacion"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Bitácora · martes · Obras del Valle S.A.S. (empresa ficticia)</p>
+    <h2>Un día de trabajo, con el sistema haciendo lo repetitivo</h2>
+    <p>Las personas hacen lo suyo desde el celular. El sistema registra, cruza fechas, escribe los correos y actualiza los indicadores. Nombres y cifras inventados.</p>
+  </div>
+  <div class="bar">
+    <button class="ctl main" type="button" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Reproducir</span></button>
+    <button class="ctl" type="button" id="reset">Reiniciar</button>
+    <button class="ctl" type="button" id="speed" aria-pressed="false">Ir más rápido</button>
+    <span class="clock" aria-live="polite">Hora <span id="clock">05:59</span></span>
+  </div>
+
+  <div class="ind" aria-label="Indicadores del día">
+    <div id="k-perm"><b>2</b><span>Permisos activos</span></div>
+    <div id="k-acc"><b>4</b><span>Acciones abiertas</span></div>
+    <div id="k-rep"><b>0</b><span>Reportes de hoy</span></div>
+    <div id="k-cap"><b>91 %</b><span>Cursos al día</span></div>
+    <div id="k-mail"><b>0</b><span>Correos enviados solos</span></div>
+    <div id="k-min" class="em"><b>0 min</b><span>Trabajo manual ahorrado</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="log">
+      <div class="log-head"><span>Hora</span><span>Quién</span><span>Qué pasó y qué hizo el sistema</span></div>
+      <div id="rows"></div>
+    </div>
+    <aside class="inbox" aria-label="Bandeja de correos enviados">
+      <div class="inbox-head">Correos enviados por el sistema <span id="mail-count">0</span></div>
+      <ul class="mails" id="mails" aria-live="polite"><li class="empty">Todavía nada. Dale reproducir.</li></ul>
+      <div class="inbox-foot">En tu empresa salen desde tu propia cuenta de correo.</div>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.try{padding:40px 0 48px;border-top:1px solid var(--hair)}
+.try-grid{display:grid;gap:24px}
+@media (min-width:920px){.try-grid{grid-template-columns:1.25fr 1fr;align-items:start}}
+.form{background:var(--sheet);border:1px solid var(--rule);position:relative}
+.f-head{display:grid;grid-template-columns:1fr auto;border-bottom:2px solid var(--rule)}
+.f-head h3{font-size:19px;text-transform:uppercase;letter-spacing:.03em;padding:10px 14px;border-right:1px solid var(--rule)}
+.f-head .code{font-family:var(--mono);font-size:12px;padding:6px 12px;display:grid;align-content:center}
+.f-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.f-cell{padding:8px 14px 10px;border-right:1px solid var(--hair);display:grid;gap:4px}
+.f-cell:last-child{border-right:0}
+.f-cell.full{grid-column:1/-1}
+.f-cell label,.f-lbl{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.f-cell input,.f-cell select{border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:6px 0;min-height:40px;width:100%;border-radius:0;font-size:16px}
+@media (max-width:560px){.f-row{grid-template-columns:1fr}.f-cell{border-right:0;border-bottom:1px solid var(--hair)}}
+.f-sec{padding:6px 14px;background:var(--tint);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.checks{display:grid}
+.ck{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--hair);cursor:pointer;min-height:50px}
+.ck span.si{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px}
+.ck input{width:22px;height:22px;accent-color:var(--green);margin:0}
+.f-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px}
+.err{color:var(--red);font-size:14.5px;min-height:20px;flex:1 1 220px}
+.stamp{position:absolute;left:18px;bottom:12px;font-family:var(--cond);font-weight:700;font-size:26px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border:4px double currentColor;transform:rotate(-9deg);opacity:0;pointer-events:none;text-align:center;line-height:1.1;background:rgba(255,255,255,.75)}
+.stamp small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:0;font-weight:400}
+.stamp.show{opacity:.92;animation:press .35s ease}
+@keyframes press{from{transform:rotate(-9deg) scale(1.5);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:.92}}
+.stamp.blue{color:var(--blue)} .stamp.green{color:var(--green)}
+
+.flow h3{font-size:22px;margin-bottom:12px}
+.flow ol{margin:0;padding:0;list-style:none;border-left:2px solid var(--hair);display:grid}
+.flow li{position:relative;padding:4px 0 16px 22px;color:var(--muted);transition:color .3s}
+.flow li::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;background:var(--paper);border:2px solid var(--hair);transition:background .3s,border-color .3s}
+.flow li b{display:block;color:var(--ink);font-weight:600}
+.flow li.on::before{background:var(--green);border-color:var(--green)}
+.flow li.on b{color:var(--green)}
+.out{border:1px solid var(--rule);background:var(--sheet);padding:12px 14px;margin-top:4px;font-size:15px;display:grid;gap:8px}
+.out[hidden]{display:none}
+.out small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ok-btn{justify-self:start;min-height:42px;padding:0 16px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-weight:600;cursor:pointer;border-radius:2px}
+.ok-btn:disabled{opacity:.6;cursor:default}
+</style>
+<section class="try" id="prueba"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Pruébalo tú</p>
+    <h2>Diligencia un permiso de trabajo</h2>
+    <p>Es lo que vería tu supervisor en el celular. Si falta una verificación, el permiso no sale.</p>
+  </div>
+  <div class="try-grid">
+    <form class="form" id="permit" novalidate>
+      <div class="f-head"><h3>Permiso de trabajo</h3><div class="code"><span>PT-01 · v.01</span><span id="pt-num">N.º —</span></div></div>
+      <div class="f-row">
+        <div class="f-cell"><label for="tipo">Tipo de trabajo</label>
+          <select id="tipo"><option>Trabajo en alturas</option><option>Trabajo en caliente</option><option>Espacio confinado</option><option>Izaje de cargas</option><option>Trabajo eléctrico</option></select></div>
+        <div class="f-cell"><label for="lugar">Lugar</label><input id="lugar" type="text" value="Piso 3, fachada norte"></div>
+        <div class="f-cell full"><label for="resp">Responsable del trabajo</label><input id="resp" type="text" placeholder="Escribe tu nombre" autocomplete="off"></div>
+      </div>
+      <div class="f-sec">Verificaciones previas</div>
+      <div class="checks">
+        <label class="ck"><span>Análisis de riesgos revisado con el equipo</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
+        <label class="ck"><span>EPP completo y en buen estado</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
+        <label class="ck"><span>Personal con curso vigente</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
+        <label class="ck"><span>Área señalizada y aislada</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
+      </div>
+      <div class="f-foot"><p class="err" id="err" role="alert"></p><button class="btn" type="submit">Emitir permiso</button></div>
+      <div class="stamp blue" id="stamp" aria-hidden="true">Emitido<small id="stamp-sub"></small></div>
+    </form>
+    <div class="flow" aria-live="polite">
+      <h3>Lo que pasa al enviarlo</h3>
+      <ol id="flow">
+        <li><b>Queda registrado</b>Con fecha, hora y firma. No se pierde en una carpeta de obra.</li>
+        <li><b>Cruza los cursos del personal</b>Confirma que todos tienen el certificado vigente.</li>
+        <li><b>Genera el PDF</b>Con tu formato, numerado y listo para auditoría.</li>
+        <li><b>Pide la aprobación</b>Le llega un correo al residente para aprobar desde el celular.</li>
+      </ol>
+      <div class="out" id="out" hidden></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.caps{padding:40px 0;border-top:1px solid var(--hair)}
+.caps[hidden]{display:none}
+.caps-grid{display:grid;gap:16px}
+@media (min-width:820px){.caps-grid{grid-template-columns:1fr 1fr}}
+.caps figure{margin:0;border:1px solid var(--rule);background:var(--sheet)}
+.caps figure[hidden]{display:none}
+.caps img{display:block;width:100%;height:auto;border-bottom:1px solid var(--rule)}
+.caps figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
+</style>
+<section class="caps" id="capturas" hidden><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Sistemas reales</p>
+    <h2>Algunos sistemas que he construido</h2>
+    <p>Capturas con los datos borrados.</p>
+  </div>
+  <div class="caps-grid">
+    <figure hidden><img class="cap" src="captura-1.png" alt="Captura de un sistema HSEQ con datos anonimizados"><figcaption>Sistema real en Google Workspace, con datos anonimizados.</figcaption></figure>
+    <figure hidden><img class="cap" src="captura-2.png" alt="Captura de un tablero de indicadores con datos anonimizados"><figcaption>Tablero de indicadores, con datos anonimizados.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.svc{padding:44px 0;border-top:1px solid var(--hair)}
+.svc-table{border:1px solid var(--rule);background:var(--sheet);display:grid}
+@media (min-width:820px){.svc-table{grid-template-columns:1fr 1fr}}
+.svc-col{display:grid;align-content:start}
+.svc-col + .svc-col{border-top:1px solid var(--rule)}
+@media (min-width:820px){.svc-col + .svc-col{border-top:0;border-left:1px solid var(--rule)}}
+.svc-col h3{font-size:20px;padding:12px 16px;border-bottom:2px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.svc-col h3 span{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted)}
+.svc-col dl{margin:0}
+.svc-col dt{padding:12px 16px 0;font-weight:600}
+.svc-col dd{margin:0;padding:2px 16px 12px;color:var(--muted);font-size:15.5px;border-bottom:1px solid var(--hair)}
+.svc-col dd:last-child{border-bottom:0}
+</style>
+<section class="svc" id="servicios"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Servicios</p>
+    <h2>Asesoría que conoce la norma, automatización que la sostiene</h2>
+  </div>
+  <div class="svc-table">
+    <div class="svc-col">
+      <h3>Automatización HSEQ <span>Google · Microsoft 365</span></h3>
+      <dl>
+        <dt>Permisos de trabajo digitales</dt><dd>Verificaciones obligatorias, aprobación desde el celular y PDF numerado.</dd>
+        <dt>Inspecciones y reportes con QR</dt><dd>Con foto desde campo; la acción de mejora se crea sola, con responsable y plazo.</dd>
+        <dt>Alertas de vencimientos</dt><dd>Cursos, exámenes médicos, extintores, documentos de vehículos.</dd>
+        <dt>Indicadores y tableros</dt><dd>Accidentalidad, plan de trabajo, PESV y objetivos del sistema, siempre al día.</dd>
+      </dl>
+    </div>
+    <div class="svc-col">
+      <h3>Asesoría especializada <span>Diseño · implementación · auditoría</span></h3>
+      <dl>
+        <dt>SG-SST · Decreto 1072 de 2015</dt><dd>Diagnóstico, estándares mínimos de la Resolución 0312 de 2019 y plan de trabajo anual.</dd>
+        <dt>Seguridad vial · PESV</dt><dd>Diseño e implementación según la Resolución 40595 de 2022.</dd>
+        <dt>Sistemas integrados de gestión</dt><dd>ISO 9001, ISO 14001 e ISO 45001: documentación, auditoría interna y revisión por la dirección.</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--ink);color:#fff;padding:52px 0 40px}
+.end .wrap{display:grid;gap:26px}
+@media (min-width:860px){.end .wrap{grid-template-columns:1.3fr 1fr;align-items:end}}
+.end h2{font-size:clamp(30px,5vw,46px);max-width:18ch}
+.end p{color:#c8d0d8;margin-top:14px;max-width:58ch}
+.end .btn{background:var(--hl);color:var(--ink);border-color:var(--hl);margin-top:22px}
+.end .btn:hover{background:#fff}
+.end .num{font-family:var(--mono);font-size:22px}
+.end .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font-size:13px;color:#8f9ba6}
+</style>
+<section class="end" id="contacto"><div class="wrap">
+  <div>
+    <h2>Cuéntame qué te quita más tiempo</h2>
+    <p>Llevo más de diez años en HSEQ, en campo, en riesgos laborales, en construcción y en consultoría. Empecé automatizando mi propio trabajo con las herramientas que la empresa ya pagaba. Hoy lo hago para otros equipos: hablamos 30 minutos, te muestro cómo quedaría con tus formatos y lo dejamos funcionando en tu cuenta.</p>
+    <a class="btn" href="https://wa.me/573183118093?text=Hola%20Holman%2C%20vi%20la%20demo%20de%20HSEQLAB%20y%20quiero%20saber%20m%C3%A1s">Escribir por WhatsApp</a>
+  </div>
+  <div>
+    <p class="num">318 311 8093</p>
+    <p>Holman Moreno · HSEQLAB</p>
+  </div>
+  <p class="fine">Documento de demostración. La empresa, las personas, los correos y las cifras de esta página son ficticios.</p>
+</div></section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+
+  /* Fecha del documento */
+  var now = new Date();
+  $('doc-date').textContent = String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
+
+  /* Foto y capturas opcionales: aparecen solo si el archivo existe */
+  document.querySelectorAll('img.opt').forEach(function(img){
+    function gone(){ img.remove(); }
+    if(img.complete && img.naturalWidth===0) gone(); else img.addEventListener('error', gone);
+  });
+  document.querySelectorAll('img.cap').forEach(function(img){
+    function ok(){ img.closest('figure').hidden=false; $('capturas').hidden=false; }
+    if(img.complete && img.naturalWidth>0) ok(); else img.addEventListener('load', ok);
+  });
+
+  /* Indicadores */
+  var base={perm:2,acc:4,rep:0,cap:91,min:0,mail:0}, S=Object.assign({},base), extraPerm=0;
+  function paint(changed){
+    $('k-perm').firstElementChild.textContent=S.perm;
+    $('k-acc').firstElementChild.textContent=S.acc;
+    $('k-rep').firstElementChild.textContent=S.rep;
+    $('k-cap').firstElementChild.textContent=S.cap+' %';
+    $('k-mail').firstElementChild.textContent=S.mail;
+    var h=Math.floor(S.min/60), m=S.min%60;
+    $('k-min').firstElementChild.textContent = h ? h+' h '+String(m).padStart(2,'0') : m+' min';
+    $('mail-count').textContent = S.mail + (S.mail===1?' correo':' correos');
+    (changed||[]).forEach(function(k){
+      var n=$('k-'+k); if(!n || n.classList.contains('em')) return;
+      n.classList.add('flash'); setTimeout(function(){ n.classList.remove('flash'); }, 900);
+    });
+  }
+
+  /* Día simulado (todo ficticio) */
+  var EV=[
+    {t:'06:00', who:'Sistema', role:'Revisión diaria automática',
+     txt:'Revisa las fechas de todos los cursos. El de alturas de Diego Ramírez vence en 5 días.',
+     steps:['Lee la matriz de capacitaciones','Detecta el vencimiento','Reserva cupo y avisa a Diego y a su jefe'],
+     mail:{to:'Diego Ramírez · cc Jefe de obra', subj:'Tu curso de alturas vence el lunes', body:'Diego, tu certificado de trabajo en alturas vence en 5 días.\nTe reservamos cupo el jueves a las 7:00 a. m. Si no puedes, responde este correo.'},
+     saved:20, apply:function(){ S.cap=92; return ['cap']; }},
+    {t:'07:10', who:'Marcela Ortiz', role:'Supervisora de obra',
+     txt:'Desde el celular diligencia un permiso de trabajo en caliente para soldar la baranda del piso 3.',
+     steps:['Verifica que todo esté marcado','Cruza los cursos del equipo','Genera el PDF PT-0148','Pide aprobación al residente'],
+     mail:{to:'Andrés Gómez, residente', subj:'PT-0148 espera tu aprobación', body:'Marcela Ortiz solicita trabajo en caliente en el piso 3.\nEquipo con cursos vigentes. Extintor y vigía asignados.\n[Aprobar]   [Ver PDF]'},
+     saved:25, apply:function(){ return []; }},
+    {t:'07:18', who:'Andrés Gómez', role:'Residente de obra',
+     txt:'Aprueba el permiso con un clic desde el correo, con el tinto en la mano.',
+     steps:['Registra la aprobación','Activa el permiso','Confirma a Marcela'],
+     mail:{to:'Marcela Ortiz', subj:'PT-0148 aprobado: pueden iniciar', body:'Aprobado por Andrés Gómez a las 7:18 a. m.\nCiérralo al terminar desde el mismo enlace.'},
+     saved:10, apply:function(){ S.perm+=1; return ['perm']; }},
+    {t:'09:40', who:'Jhon Castillo', role:'Inspector HSEQ',
+     txt:'Inspecciona extintores y marca uno descargado en la bodega 2. Toma la foto ahí mismo.',
+     steps:['Guarda la inspección con la foto','Abre la acción de mejora AM-031','Asigna responsable y plazo','Avisa a mantenimiento'],
+     mail:{to:'Mantenimiento · cc Jhon Castillo', subj:'AM-031: recargar extintor de la bodega 2', body:'Extintor descargado en la bodega 2 (foto adjunta).\nResponsable: Mantenimiento. Plazo: viernes.\nSi sigue abierta, el jueves llega un recordatorio.'},
+     saved:30, apply:function(){ S.acc+=1; S.rep+=1; return ['acc','rep']; }},
+    {t:'11:25', who:'Luis Peña', role:'Oficial de obra',
+     txt:'Ve un cable expuesto junto a la mezcladora. Escanea el QR del casino y lo reporta en menos de un minuto.',
+     steps:['Recibe el reporte','Lo clasifica como condición insegura','Alerta al encargado eléctrico'],
+     mail:{to:'Encargado eléctrico', subj:'Condición insegura: cable expuesto', body:'Reportado por Luis Peña, zona norte junto a la mezcladora.\nPrioridad alta. Gracias, Luis, por reportar.'},
+     saved:15, apply:function(){ S.rep+=1; return ['rep']; }},
+    {t:'14:00', who:'Paola Ruiz', role:'Auxiliar administrativa, primer día',
+     txt:'Hace la inducción HSEQ virtual y aprueba la evaluación con 92 puntos.',
+     steps:['Califica la evaluación','Genera el certificado','Lo envía a Paola y a talento humano'],
+     mail:{to:'Paola Ruiz · cc Talento humano', subj:'Bienvenida: tu certificado de inducción', body:'Paola, aprobaste la inducción HSEQ con 92 de 100.\nAdjuntamos tu certificado. Bienvenida al equipo.'},
+     saved:40, apply:function(){ S.cap=93; return ['cap']; }},
+    {t:'17:30', who:'Sistema', role:'Cierre del día',
+     txt:'Arma el resumen del día y lo envía a gerencia. Nadie copió un solo dato.',
+     steps:['Consolida lo del día','Calcula indicadores','Envía el resumen'],
+     mail:{to:'Gerencia', subj:'Resumen HSEQ del martes', body:'3 permisos activos · 1 acción nueva (extintor bodega 2)\n2 reportes de trabajadores · 1 inducción\n93 % del personal con cursos al día · 0 accidentes'},
+     saved:45, apply:function(){ return []; }}
+  ];
+
+  var rows=$('rows'), R=[];
+  EV.forEach(function(e){
+    var r=el('div','row pending');
+    r.appendChild(el('div','t',e.t));
+    var w=el('div','w'); w.appendChild(el('b','',e.who)); w.appendChild(el('small','',e.role)); r.appendChild(w);
+    var what=el('div','what'); what.appendChild(el('p','',e.txt));
+    what.appendChild(el('p','sys','El sistema'));
+    var ol=el('ol'), lis=[];
+    e.steps.forEach(function(s){ var li=el('li','',s); lis.push(li); ol.appendChild(li); });
+    what.appendChild(ol); r.appendChild(what);
+    rows.appendChild(r); R.push({r:r,lis:lis});
+  });
+
+  function addMail(e, row){
+    var list=$('mails'), empty=list.querySelector('.empty'); if(empty) empty.remove();
+    var li=el('li','new');
+    var top=el('div','m-top'); top.appendChild(el('b','','Para: '+e.mail.to)); top.appendChild(el('span','',e.t)); li.appendChild(top);
+    li.appendChild(el('p','m-subj',e.mail.subj));
+    li.appendChild(el('p','m-body',e.mail.body));
+    list.insertBefore(li, list.firstChild);
+    setTimeout(function(){ li.classList.remove('new'); }, 900);
+    var mini=el('div','row-mail');
+    mini.appendChild(el('small','','Correo automático para '+e.mail.to));
+    mini.appendChild(el('b','',e.mail.subj));
+    mini.appendChild(el('p','',e.mail.body));
+    row.appendChild(mini);
+  }
+
+  var idx=0, timer=null, running=false, fast=false;
+  function d(){ return fast ? 250 : 750; }
+  function label(){
+    $('play').querySelector('span').textContent = running ? 'Pausar' : (idx>=EV.length ? 'Ver de nuevo' : (idx ? 'Continuar' : 'Reproducir'));
+  }
+  function step(){
+    if(idx>=EV.length){ running=false; label(); return; }
+    var e=EV[idx], it=R[idx], k=0;
+    it.r.className='row active'; $('clock').textContent=e.t;
+    if(window.innerWidth<700 && !reduce) it.r.scrollIntoView({block:'nearest',behavior:'smooth'});
+    function next(){
+      if(!running) return;
+      if(k<it.lis.length){ it.lis[k].classList.add('on'); k++; timer=setTimeout(next,d()); return; }
+      addMail(e, it.r);
+      S.min+=e.saved; S.mail+=1;
+      var ch=e.apply(); ch.push('mail'); paint(ch);
+      it.r.className='row done'; idx++;
+      timer=setTimeout(step,d()*1.6);
+    }
+    timer=setTimeout(next,d());
+  }
+  function reset(){
+    clearTimeout(timer); running=false; idx=0;
+    S=Object.assign({},base); S.perm+=extraPerm;
+    R.forEach(function(it){ it.r.className='row pending'; it.lis.forEach(function(l){ l.classList.remove('on'); }); var m=it.r.querySelector('.row-mail'); if(m) m.remove(); });
+    $('mails').innerHTML=''; $('mails').appendChild(el('li','empty','Todavía nada. Dale reproducir.'));
+    $('clock').textContent='05:59'; paint(); label();
+  }
+  function toggle(){
+    if(running){ running=false; clearTimeout(timer); label(); return; }
+    if(idx>=EV.length) reset();
+    R[idx].lis.forEach(function(l){ l.classList.remove('on'); });
+    running=true; label(); step();
+  }
+  $('play').addEventListener('click',toggle);
+  $('reset').addEventListener('click',reset);
+  $('speed').addEventListener('click',function(){ fast=!fast; this.textContent = fast ? 'Ir más despacio' : 'Ir más rápido'; this.setAttribute('aria-pressed',String(fast)); });
+  $('hero-play').addEventListener('click',function(){
+    $('simulacion').scrollIntoView({behavior: reduce?'auto':'smooth'});
+    if(!running) setTimeout(toggle, reduce?0:600);
+  });
+
+  /* Permiso de prueba */
+  var seq=148, form=$('permit'), flow=[].slice.call($('flow').children);
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var err=$('err'), name=$('resp').value.trim(), miss=[].slice.call(form.querySelectorAll('.v')).filter(function(c){return !c.checked;}).length;
+    if(!name){ err.textContent='Escribe el nombre del responsable.'; $('resp').focus(); return; }
+    if(miss){ err.textContent='Falta'+(miss>1?'n ':' ')+miss+' verificaci'+(miss>1?'ones':'ón')+'. Sin eso el permiso no sale.'; return; }
+    err.textContent='';
+    seq++; var id='PT-0'+seq, tipo=$('tipo').value, lugar=$('lugar').value.trim()||'sin lugar';
+    var t=new Date(), hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    $('pt-num').textContent='N.º '+id;
+    var st=$('stamp'); st.className='stamp blue'; st.firstChild.nodeValue='Emitido'; $('stamp-sub').textContent=id+' · '+hh;
+    void st.offsetWidth; st.classList.add('show');
+    var out=$('out'); out.hidden=true; out.textContent='';
+    flow.forEach(function(l){ l.classList.remove('on'); });
+    var i=0;
+    (function go(){
+      if(i<flow.length){ flow[i].classList.add('on'); i++; setTimeout(go, reduce?0:500); return; }
+      out.hidden=false;
+      out.appendChild(el('small','','Correo enviado a Andrés Gómez, residente · '+hh));
+      out.appendChild(el('b','','Permiso '+id+' espera tu aprobación'));
+      out.appendChild(el('p','', name+' solicita '+tipo.toLowerCase()+' en '+lugar+'. Todas las verificaciones están en SÍ.'));
+      var b=el('button','ok-btn','Aprobar como Andrés'); b.type='button';
+      b.addEventListener('click',function(){
+        b.disabled=true; b.textContent='Aprobado';
+        st.className='stamp green'; st.firstChild.nodeValue='Aprobado'; $('stamp-sub').textContent='A. Gómez · '+hh;
+        void st.offsetWidth; st.classList.add('show');
+        extraPerm++; S.perm++; paint(['perm']);
+        out.appendChild(el('p','', name.split(' ')[0]+' ya recibió la confirmación. Mira arriba: el indicador de permisos activos subió a '+S.perm+'.'));
+      });
+      out.appendChild(b);
+    })();
+  });
+
+  paint(); label();
+})();
+</script>
+</body>
+</html>
