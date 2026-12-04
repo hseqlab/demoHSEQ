@@ -96,7 +96,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     <p class="kicker">Para responsables de SST, HSEQ y calidad</p>
     <h1>Automatiza tu gestión HSEQ sin comprar otro software</h1>
     <p class="lead">Que el sistema persiga las fechas, no tú. Permisos de trabajo, inspecciones, vencimientos de cursos y de vehículos, reportes e indicadores <mark>funcionando solos dentro de tu cuenta de Google o Microsoft 365</mark>.</p>
-    <p class="lead">Abajo hay un día de trabajo simulado en una empresa ficticia. Dale reproducir y mira qué hace el sistema mientras la gente trabaja.</p>
+    <p class="lead">Abajo hay un día de trabajo simulado en construcción, manufactura, transporte, petróleo y gas u oficinas. Elige el que se parezca a tu empresa, dale reproducir y mira qué hace el sistema mientras la gente trabaja.</p>
     <div class="actions">
       <button class="btn" type="button" id="hero-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el día simulado</button>
       <a class="wa" href="https://wa.me/573183118093?text=Hola%20Holman%2C%20vi%20la%20demo%20de%20HSEQLAB%20y%20quiero%20saber%20m%C3%A1s">Escribir por WhatsApp · 318 311 8093</a>
@@ -124,6 +124,12 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
 .ctl{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--sheet);font-weight:600;cursor:pointer;border-radius:2px;display:inline-flex;align-items:center;gap:8px}
 .ctl.main{background:var(--ink);color:#fff}
 .ctl svg{width:14px;height:14px}
+.sectors{display:flex;flex-wrap:wrap;align-items:stretch;border:1.5px solid var(--ink);background:var(--sheet);margin:6px 0 12px;width:fit-content;max-width:100%}
+.sectors-lbl{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:12px 12px;border-right:1px solid var(--hair);display:flex;align-items:center}
+.sector{min-height:44px;padding:0 16px;border:0;border-right:1px solid var(--hair);background:transparent;font-weight:600;cursor:pointer}
+.sector:last-child{border-right:0}
+.sector[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media (max-width:700px){.sectors{width:100%}.sectors-lbl{width:100%;border-right:0;border-bottom:1px solid var(--hair);padding:8px 12px}.sector{flex:1 1 50%;border-bottom:1px solid var(--hair)}}
 .clock{font-family:var(--mono);font-size:15px;border:1.5px solid var(--ink);padding:9px 12px;background:var(--hl);font-variant-numeric:tabular-nums}
 
 .ind{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:var(--sheet);margin-bottom:16px}
@@ -191,15 +197,23 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
 </style>
 <section class="sim" id="simulacion"><div class="wrap">
   <div class="sec-head">
-    <p class="kicker">Bitácora · martes · Obras del Valle S.A.S. (empresa ficticia)</p>
+    <p class="kicker">Bitácora · martes · <span id="sim-company">Obras del Valle S.A.S.</span> (empresa ficticia)</p>
     <h2>Un día de trabajo, con el sistema haciendo lo repetitivo</h2>
     <p>Las personas hacen lo suyo desde el celular. El sistema registra, cruza fechas, escribe los correos y actualiza los indicadores. Nombres y cifras inventados.</p>
+  </div>
+  <div class="sectors" role="group" aria-label="Elige el sector">
+    <span class="sectors-lbl">Elige tu sector</span>
+    <button class="sector" type="button" data-sector="construccion" aria-pressed="true">Construcción</button>
+    <button class="sector" type="button" data-sector="manufactura" aria-pressed="false">Manufactura</button>
+    <button class="sector" type="button" data-sector="transporte" aria-pressed="false">Transporte y flota</button>
+    <button class="sector" type="button" data-sector="petroleo" aria-pressed="false">Petróleo y gas</button>
+    <button class="sector" type="button" data-sector="oficinas" aria-pressed="false">Oficinas y servicios</button>
   </div>
   <div class="bar">
     <button class="ctl main" type="button" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Reproducir</span></button>
     <button class="ctl" type="button" id="reset">Reiniciar</button>
     <button class="ctl" type="button" id="speed" aria-pressed="false">Ir más rápido</button>
-    <span class="clock" aria-live="polite">Hora <span id="clock">05:59</span></span>
+    <span class="clock" aria-live="polite">Hora <span id="clock">--:--</span></span>
   </div>
 
   <div class="ind" aria-label="Indicadores del día">
@@ -281,7 +295,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
       <div class="f-row">
         <div class="f-cell"><label for="tipo">Tipo de trabajo</label>
           <select id="tipo"><option>Trabajo en alturas</option><option>Trabajo en caliente</option><option>Espacio confinado</option><option>Izaje de cargas</option><option>Trabajo eléctrico</option></select></div>
-        <div class="f-cell"><label for="lugar">Lugar</label><input id="lugar" type="text" value="Piso 3, fachada norte"></div>
+        <div class="f-cell"><label for="lugar">Lugar</label><input id="lugar" type="text" value="Bodega 2, zona de despacho"></div>
         <div class="f-cell full"><label for="resp">Responsable del trabajo</label><input id="resp" type="text" placeholder="Escribe tu nombre" autocomplete="off"></div>
       </div>
       <div class="f-sec">Verificaciones previas</div>
@@ -300,7 +314,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
         <li><b>Queda registrado</b>Con fecha, hora y firma. No se pierde en una carpeta de obra.</li>
         <li><b>Cruza los cursos del personal</b>Confirma que todos tienen el certificado vigente.</li>
         <li><b>Genera el PDF</b>Con tu formato, numerado y listo para auditoría.</li>
-        <li><b>Pide la aprobación</b>Le llega un correo al residente para aprobar desde el celular.</li>
+        <li><b>Pide la aprobación</b>Le llega un correo al jefe del área para aprobar desde el celular.</li>
       </ol>
       <div class="out" id="out" hidden></div>
     </div>
@@ -381,14 +395,15 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
 .end .num{font-family:var(--mono);font-size:22px}
 .topic{display:grid;gap:6px;margin-top:22px;max-width:440px}
 .topic label{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#c8d0d8}
-.topic select{min-height:48px;padding:8px 12px;border:1px solid rgba(255,255,255,.4);background:#1f2d3b;color:#fff;border-radius:2px;font-size:16px}
+.end .wrap > *{min-width:0}
+.topic select{width:100%;max-width:100%;min-height:48px;padding:8px 12px;border:1px solid rgba(255,255,255,.4);background:#1f2d3b;color:#fff;border-radius:2px;font-size:16px}
 .topic + .btn{margin-top:14px}
 .end .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font-size:13px;color:#8f9ba6}
 </style>
 <section class="end" id="contacto"><div class="wrap">
   <div>
     <h2>Cuéntame qué te quita más tiempo</h2>
-    <p>Llevo más de diez años en HSEQ, en campo, en riesgos laborales, en construcción y en consultoría. Empecé automatizando mi propio trabajo con las herramientas que la empresa ya pagaba. Hoy lo hago para otros equipos: hablamos 30 minutos, te muestro cómo quedaría con tus formatos y lo dejamos funcionando en tu cuenta.</p>
+    <p>Llevo más de diez años en HSEQ, en campo en petróleo y gas, en riesgos laborales, en construcción y en consultoría. Empecé automatizando mi propio trabajo con las herramientas que la empresa ya pagaba. Hoy lo hago para otros equipos: hablamos 30 minutos, te muestro cómo quedaría con tus formatos y lo dejamos funcionando en tu cuenta.</p>
     <div class="topic">
       <label for="tema">¿Qué quieres resolver primero?</label>
       <select id="tema">
@@ -403,6 +418,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
   <div>
     <p class="num">318 311 8093</p>
     <p>Holman Moreno · HSEQLAB</p>
+    <p><a href="portafolio.html" style="color:#fff;border-bottom:2px solid var(--hl);text-decoration:none;font-weight:600">Ver el portafolio de servicios</a></p>
   </div>
   <p class="fine">Documento de demostración. La empresa, las personas, los correos y las cifras de esta página son ficticios.</p>
 </div></section>
@@ -444,62 +460,217 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     });
   }
 
-  /* Día simulado (todo ficticio) */
-  var EV=[
-    {t:'06:00', who:'Sistema', role:'Revisión diaria automática',
-     txt:'Revisa las fechas de todos los cursos. El de alturas de Diego Ramírez vence en 5 días.',
-     steps:['Lee la matriz de capacitaciones','Detecta el vencimiento','Reserva cupo y avisa a Diego y a su jefe'],
-     mail:{to:'Diego Ramírez · cc Jefe de obra', subj:'Tu curso de alturas vence el lunes', body:'Diego, tu certificado de trabajo en alturas vence en 5 días.\nTe reservamos cupo el jueves a las 7:00 a. m. Si no puedes, responde este correo.'},
-     saved:20, apply:function(){ S.cap=92; return ['cap']; }},
-    {t:'06:40', who:'Carlos Mejía', role:'Conductor de la camioneta 04',
-     txt:'Hace la inspección preoperacional desde el celular y marca los frenos con novedad.',
-     steps:['Registra la inspección','Detecta una novedad crítica','Bloquea la camioneta 04 para salir','Avisa a mantenimiento y al líder del PESV'],
-     mail:{to:'Mantenimiento · cc Líder PESV', subj:'Camioneta 04 bloqueada: frenos con novedad', body:'Carlos Mejía reportó novedad en frenos en el preoperacional de las 6:40 a. m.\nLa camioneta queda fuera de servicio hasta que mantenimiento la libere.\nDe paso: el SOAT de la camioneta 02 vence en 12 días.'},
-     saved:20, apply:function(){ S.rep+=1; S.acc+=1; return ['rep','acc']; }},
-    {t:'07:10', who:'Marcela Ortiz', role:'Supervisora de obra',
-     txt:'Desde el celular diligencia un permiso de trabajo en caliente para soldar la baranda del piso 3.',
-     steps:['Verifica que todo esté marcado','Cruza los cursos del equipo','Genera el PDF PT-0148','Pide aprobación al residente'],
-     mail:{to:'Andrés Gómez, residente', subj:'PT-0148 espera tu aprobación', body:'Marcela Ortiz solicita trabajo en caliente en el piso 3.\nEquipo con cursos vigentes. Extintor y vigía asignados.\n[Aprobar]   [Ver PDF]'},
-     saved:25, apply:function(){ return []; }},
-    {t:'07:18', who:'Andrés Gómez', role:'Residente de obra',
-     txt:'Aprueba el permiso con un clic desde el correo, con el tinto en la mano.',
-     steps:['Registra la aprobación','Activa el permiso','Confirma a Marcela'],
-     mail:{to:'Marcela Ortiz', subj:'PT-0148 aprobado: pueden iniciar', body:'Aprobado por Andrés Gómez a las 7:18 a. m.\nCiérralo al terminar desde el mismo enlace.'},
-     saved:10, apply:function(){ S.perm+=1; return ['perm']; }},
-    {t:'09:40', who:'Jhon Castillo', role:'Inspector HSEQ',
-     txt:'Inspecciona extintores y marca uno descargado en la bodega 2. Toma la foto ahí mismo.',
-     steps:['Guarda la inspección con la foto','Abre la acción de mejora AM-031','Asigna responsable y plazo','Avisa a mantenimiento'],
-     mail:{to:'Mantenimiento · cc Jhon Castillo', subj:'AM-031: recargar extintor de la bodega 2', body:'Extintor descargado en la bodega 2 (foto adjunta).\nResponsable: Mantenimiento. Plazo: viernes.\nSi sigue abierta, el jueves llega un recordatorio.'},
-     saved:30, apply:function(){ S.acc+=1; S.rep+=1; return ['acc','rep']; }},
-    {t:'11:25', who:'Luis Peña', role:'Oficial de obra',
-     txt:'Ve un cable expuesto junto a la mezcladora. Escanea el QR del casino y lo reporta en menos de un minuto.',
-     steps:['Recibe el reporte','Lo clasifica como condición insegura','Alerta al encargado eléctrico'],
-     mail:{to:'Encargado eléctrico', subj:'Condición insegura: cable expuesto', body:'Reportado por Luis Peña, zona norte junto a la mezcladora.\nPrioridad alta. Gracias, Luis, por reportar.'},
-     saved:15, apply:function(){ S.rep+=1; return ['rep']; }},
-    {t:'14:00', who:'Paola Ruiz', role:'Auxiliar administrativa, primer día',
-     txt:'Hace la inducción HSEQ virtual y aprueba la evaluación con 92 puntos.',
-     steps:['Califica la evaluación','Genera el certificado','Lo envía a Paola y a talento humano'],
-     mail:{to:'Paola Ruiz · cc Talento humano', subj:'Bienvenida: tu certificado de inducción', body:'Paola, aprobaste la inducción HSEQ con 92 de 100.\nAdjuntamos tu certificado. Bienvenida al equipo.'},
-     saved:40, apply:function(){ S.cap=93; return ['cap']; }},
-    {t:'17:30', who:'Sistema', role:'Cierre del día',
-     txt:'Arma el resumen del día y lo envía a gerencia. Nadie copió un solo dato.',
-     steps:['Consolida lo del día','Calcula indicadores','Envía el resumen'],
-     mail:{to:'Gerencia', subj:'Resumen HSEQ del martes', body:'3 permisos activos · 2 acciones nuevas (camioneta 04, extintor bodega 2)\n3 reportes de trabajadores · 1 inducción\n93 % del personal con cursos al día · 0 accidentes'},
-     saved:45, apply:function(){ return []; }}
-  ];
+  /* Días simulados por sector (todo ficticio) */
+  var SECTORS={
+    construccion:{company:'Obras del Valle S.A.S.', base:{perm:2,acc:4,rep:0,cap:91}, events:[
+      {t:'06:00', who:'Sistema', role:'Revisión diaria automática',
+       txt:'Revisa las fechas de todos los cursos. El de alturas de Diego Ramírez vence en 5 días.',
+       steps:['Lee la matriz de capacitaciones','Detecta el vencimiento','Reserva cupo y avisa a Diego y a su jefe'],
+       mail:{to:'Diego Ramírez · cc Jefe de obra', subj:'Tu curso de alturas vence el lunes', body:'Diego, tu certificado de trabajo en alturas vence en 5 días.\nTe reservamos cupo el jueves a las 7:00 a. m. Si no puedes, responde este correo.'},
+       saved:20, apply:function(){ S.cap=92; return ['cap']; }},
+      {t:'07:10', who:'Marcela Ortiz', role:'Supervisora de obra',
+       txt:'Desde el celular diligencia un permiso de trabajo en caliente para soldar la baranda del piso 3.',
+       steps:['Verifica que todo esté marcado','Cruza los cursos del equipo','Genera el PDF PT-0148','Pide aprobación al residente'],
+       mail:{to:'Andrés Gómez, residente', subj:'PT-0148 espera tu aprobación', body:'Marcela Ortiz solicita trabajo en caliente en el piso 3.\nEquipo con cursos vigentes. Extintor y vigía asignados.\n[Aprobar]   [Ver PDF]'},
+       saved:25, apply:function(){ return []; }},
+      {t:'07:18', who:'Andrés Gómez', role:'Residente de obra',
+       txt:'Aprueba el permiso con un clic desde el correo, con el tinto en la mano.',
+       steps:['Registra la aprobación','Activa el permiso','Confirma a Marcela'],
+       mail:{to:'Marcela Ortiz', subj:'PT-0148 aprobado: pueden iniciar', body:'Aprobado por Andrés Gómez a las 7:18 a. m.\nCiérralo al terminar desde el mismo enlace.'},
+       saved:10, apply:function(){ S.perm+=1; return ['perm']; }},
+      {t:'09:40', who:'Jhon Castillo', role:'Inspector HSEQ',
+       txt:'Inspecciona extintores y marca uno descargado en la bodega 2. Toma la foto ahí mismo.',
+       steps:['Guarda la inspección con la foto','Abre la acción de mejora AM-031','Asigna responsable y plazo','Avisa a mantenimiento'],
+       mail:{to:'Mantenimiento · cc Jhon Castillo', subj:'AM-031: recargar extintor de la bodega 2', body:'Extintor descargado en la bodega 2 (foto adjunta).\nResponsable: Mantenimiento. Plazo: viernes.\nSi sigue abierta, el jueves llega un recordatorio.'},
+       saved:30, apply:function(){ S.acc+=1; S.rep+=1; return ['acc','rep']; }},
+      {t:'11:25', who:'Luis Peña', role:'Oficial de obra',
+       txt:'Ve un cable expuesto junto a la mezcladora. Escanea el QR del casino y lo reporta en menos de un minuto.',
+       steps:['Recibe el reporte','Lo clasifica como condición insegura','Alerta al encargado eléctrico'],
+       mail:{to:'Encargado eléctrico', subj:'Condición insegura: cable expuesto', body:'Reportado por Luis Peña, zona norte junto a la mezcladora.\nPrioridad alta. Gracias, Luis, por reportar.'},
+       saved:15, apply:function(){ S.rep+=1; return ['rep']; }},
+      {t:'14:00', who:'Paola Ruiz', role:'Auxiliar administrativa, primer día',
+       txt:'Hace la inducción HSEQ virtual y aprueba la evaluación con 92 puntos.',
+       steps:['Califica la evaluación','Genera el certificado','Lo envía a Paola y a talento humano'],
+       mail:{to:'Paola Ruiz · cc Talento humano', subj:'Bienvenida: tu certificado de inducción', body:'Paola, aprobaste la inducción HSEQ con 92 de 100.\nAdjuntamos tu certificado. Bienvenida al equipo.'},
+       saved:40, apply:function(){ S.cap=93; return ['cap']; }},
+      {t:'17:30', who:'Sistema', role:'Cierre del día',
+       txt:'Arma el resumen del día y lo envía a gerencia. Nadie copió un solo dato.',
+       steps:['Consolida lo del día','Calcula indicadores','Envía el resumen'],
+       mail:{to:'Gerencia', subj:'Resumen HSEQ del martes', body:'3 permisos activos · 1 acción nueva (extintor bodega 2)\n2 reportes de trabajadores · 1 inducción\n93 % del personal con cursos al día · 0 accidentes'},
+       saved:45, apply:function(){ return []; }}
+    ]},
+    manufactura:{company:'Plásticos del Norte S.A.S.', base:{perm:1,acc:3,rep:0,cap:88}, events:[
+      {t:'06:00', who:'Sistema', role:'Revisión diaria automática',
+       txt:'Revisa la matriz de EPP. Los protectores auditivos de 6 operarios de inyección cumplen su vida útil esta semana.',
+       steps:['Lee la matriz de entrega de EPP','Detecta los reemplazos pendientes','Genera la orden para almacén','Avisa al supervisor'],
+       mail:{to:'Almacén · cc Supervisor de inyección', subj:'Reponer protectores auditivos a 6 operarios', body:'Esta semana vence la vida útil de los protectores auditivos de 6 operarios del área de inyección.\nLista adjunta. La entrega se firma desde el celular.'},
+       saved:20, apply:function(){ return []; }},
+      {t:'06:30', who:'Yesenia Torres', role:'Operaria de montacargas',
+       txt:'Hace la inspección preoperacional del montacargas 2 y marca la alarma de reversa sin funcionar.',
+       steps:['Registra la inspección','Detecta una novedad crítica','Bloquea el montacargas 2','Avisa a mantenimiento'],
+       mail:{to:'Mantenimiento · cc Jefe de planta', subj:'Montacargas 2 bloqueado: alarma de reversa', body:'Yesenia Torres reportó la alarma de reversa sin funcionar a las 6:30 a. m.\nEl equipo queda fuera de servicio hasta que mantenimiento lo libere.'},
+       saved:20, apply:function(){ S.rep+=1; S.acc+=1; return ['rep','acc']; }},
+      {t:'08:15', who:'Fabián Rojas', role:'Técnico de mantenimiento',
+       txt:'Pide un permiso de trabajo en caliente para soldar un soporte de la línea 3.',
+       steps:['Verifica que todo esté marcado','Cruza los cursos del técnico','Genera el PDF PT-0221','Pide aprobación a la jefe de planta'],
+       mail:{to:'Natalia Vargas, jefe de planta', subj:'PT-0221 espera tu aprobación', body:'Fabián Rojas solicita trabajo en caliente en la línea 3.\nÁrea despejada de material combustible. Extintor asignado.\n[Aprobar]   [Ver PDF]'},
+       saved:25, apply:function(){ return []; }},
+      {t:'08:22', who:'Natalia Vargas', role:'Jefe de planta',
+       txt:'Aprueba el permiso desde el celular, camino a la reunión de producción.',
+       steps:['Registra la aprobación','Activa el permiso','Confirma a Fabián'],
+       mail:{to:'Fabián Rojas', subj:'PT-0221 aprobado: puedes iniciar', body:'Aprobado por Natalia Vargas a las 8:22 a. m.\nCiérralo al terminar desde el mismo enlace.'},
+       saved:10, apply:function(){ S.perm+=1; return ['perm']; }},
+      {t:'10:10', who:'Óscar Díaz', role:'Supervisor de producción',
+       txt:'En la inspección de guardas encuentra la troqueladora 5 sin su guarda de protección.',
+       steps:['Guarda la inspección con la foto','Abre la acción de mejora AM-047','Marca la máquina como no apta','Avisa a mantenimiento con plazo'],
+       mail:{to:'Mantenimiento · cc Óscar Díaz', subj:'AM-047: instalar guarda en troqueladora 5', body:'La troqueladora 5 no tiene guarda (foto adjunta). No se opera hasta corregirlo.\nResponsable: Mantenimiento. Plazo: hoy.'},
+       saved:30, apply:function(){ S.acc+=1; S.rep+=1; return ['acc','rep']; }},
+      {t:'13:40', who:'Kevin Ospina', role:'Operario de empaque',
+       txt:'Casi se resbala con aceite en el pasillo de despacho. Lo reporta por QR en menos de un minuto.',
+       steps:['Recibe el reporte','Lo clasifica como casi accidente','Alerta a servicios generales y al supervisor'],
+       mail:{to:'Servicios generales · cc Supervisor', subj:'Casi accidente: aceite en pasillo de despacho', body:'Kevin Ospina reportó un derrame de aceite en el pasillo de despacho.\nSeñalizar y limpiar de inmediato. Gracias, Kevin, por reportar.'},
+       saved:15, apply:function(){ S.rep+=1; return ['rep']; }},
+      {t:'15:00', who:'14 operarios', role:'Capacitación en bloqueo y etiquetado',
+       txt:'Firman la asistencia con un QR y presentan la evaluación desde el celular.',
+       steps:['Registra la asistencia','Califica las evaluaciones','Actualiza la matriz de capacitación'],
+       mail:{to:'Talento humano · cc Jefe de planta', subj:'Capacitación en bloqueo y etiquetado: 14 asistentes', body:'14 operarios asistieron y 13 aprobaron la evaluación.\nA quien no aprobó se le programa refuerzo la próxima semana.'},
+       saved:35, apply:function(){ S.cap=91; return ['cap']; }},
+      {t:'17:30', who:'Sistema', role:'Cierre del día',
+       txt:'Arma el resumen del día y lo envía a gerencia. Nadie copió un solo dato.',
+       steps:['Consolida lo del día','Calcula indicadores','Envía el resumen'],
+       mail:{to:'Gerencia', subj:'Resumen HSEQ del martes', body:'2 permisos activos · 2 equipos fuera de servicio (montacargas 2, troqueladora 5)\n3 reportes de trabajadores, 1 casi accidente\n91 % del personal con cursos al día · 0 accidentes'},
+       saved:45, apply:function(){ return []; }}
+    ]},
+    transporte:{company:'Transportes La Ruta S.A.S.', base:{perm:1,acc:2,rep:0,cap:90}, events:[
+      {t:'05:00', who:'Sistema', role:'Revisión diaria del PESV',
+       txt:'Revisa documentos de 24 vehículos y 30 conductores. La revisión técnico-mecánica del camión 12 vence en 15 días y la licencia de Jorge Medina en 10.',
+       steps:['Lee la matriz de vehículos y conductores','Detecta los vencimientos','Avisa a flota y al conductor'],
+       mail:{to:'Coordinador de flota · cc Jorge Medina', subj:'Vencimientos: RTM camión 12 y licencia de Jorge', body:'La revisión técnico-mecánica del camión 12 vence en 15 días.\nLa licencia de conducción de Jorge Medina vence en 10 días.\nTe recordaré de nuevo a 5 días si siguen pendientes.'},
+       saved:30, apply:function(){ return []; }},
+      {t:'05:40', who:'Wilson Pardo', role:'Conductor del camión 07',
+       txt:'Hace la inspección preoperacional y marca la llanta delantera derecha con desgaste fuera de norma.',
+       steps:['Registra la inspección con foto','Detecta una novedad crítica','Bloquea el camión 07 para salir','Avisa al taller y al despachador'],
+       mail:{to:'Taller · cc Despachador', subj:'Camión 07 bloqueado: llanta con desgaste', body:'Wilson Pardo reportó desgaste fuera de norma en la llanta delantera derecha.\nEl camión no sale hasta que el taller lo libere. Asignar vehículo de reemplazo.'},
+       saved:20, apply:function(){ S.acc+=1; S.rep+=1; return ['acc','rep']; }},
+      {t:'07:30', who:'Camilo Rincón', role:'Jefe de taller',
+       txt:'Cambia la llanta y cierra la novedad con una foto desde el celular.',
+       steps:['Registra el cierre con la foto','Libera el camión 07','Avisa al despachador y a Wilson'],
+       mail:{to:'Despachador · cc Wilson Pardo', subj:'Camión 07 liberado', body:'Llanta cambiada y verificada por Camilo Rincón a las 7:30 a. m.\nEl camión 07 queda disponible para su ruta.'},
+       saved:15, apply:function(){ S.acc-=1; return ['acc']; }},
+      {t:'10:15', who:'Andrea Salcedo', role:'Conductora del camión 03',
+       txt:'Reporta desde el celular un roce leve en el patio de cargue, sin lesionados, con fotos.',
+       steps:['Registra el incidente vial','Avisa al líder del PESV','Programa la investigación dentro del plazo'],
+       mail:{to:'Líder del PESV', subj:'Incidente vial leve: camión 03 en patio de cargue', body:'Andrea Salcedo reportó un roce leve, sin lesionados (fotos adjuntas).\nInvestigación programada para el jueves con el equipo investigador.'},
+       saved:25, apply:function(){ S.rep+=1; return ['rep']; }},
+      {t:'14:00', who:'12 conductores', role:'Capacitación en manejo defensivo',
+       txt:'Firman la asistencia con un QR y presentan la evaluación desde el celular.',
+       steps:['Registra la asistencia','Califica las evaluaciones','Actualiza el plan de formación del PESV'],
+       mail:{to:'Líder del PESV · cc Talento humano', subj:'Manejo defensivo: 12 conductores capacitados', body:'12 conductores asistieron y aprobaron la evaluación.\nEl indicador de conductores capacitados queda actualizado.'},
+       saved:40, apply:function(){ S.cap=94; return ['cap']; }},
+      {t:'17:30', who:'Sistema', role:'Cierre del día',
+       txt:'Arma el resumen del día con los indicadores del PESV y lo envía a gerencia.',
+       steps:['Consolida lo del día','Calcula indicadores del PESV','Envía el resumen'],
+       mail:{to:'Gerencia', subj:'Resumen de seguridad vial del martes', body:'24 preoperacionales · 1 vehículo bloqueado y liberado\n1 incidente leve en investigación · 2 vencimientos en seguimiento\n94 % de conductores capacitados · 0 siniestros con lesionados'},
+       saved:45, apply:function(){ return []; }}
+    ]},
+    petroleo:{company:'Energía del Llano S.A.S.', base:{perm:2,acc:3,rep:0,cap:89}, events:[
+      {t:'05:30', who:'Sistema', role:'Revisión diaria automática',
+       txt:'Revisa equipos y certificados. La calibración del detector de gases portátil 03 vence en 7 días.',
+       steps:['Lee la matriz de equipos de medición','Detecta el vencimiento','Programa la calibración y avisa al supervisor'],
+       mail:{to:'Supervisor de estación · cc Almacén', subj:'Detector de gases 03: calibración vence en 7 días', body:'El detector portátil 03 vence su calibración el próximo martes.\nYa quedó solicitada al proveedor. Usa el detector 05 mientras tanto.'},
+       saved:20, apply:function(){ return []; }},
+      {t:'06:00', who:'Cuadrilla de operación', role:'Charla preoperacional de 5 minutos',
+       txt:'Ocho operadores firman la asistencia a la charla de seguridad escaneando un QR.',
+       steps:['Registra la asistencia','Guarda el tema de la charla','Suma al indicador de charlas del mes'],
+       mail:{to:'Supervisor de estación', subj:'Charla preoperacional registrada: 8 asistentes', body:'Tema: trabajo seguro en áreas clasificadas.\n8 de 8 operadores del turno firmaron la asistencia.'},
+       saved:15, apply:function(){ return []; }},
+      {t:'06:45', who:'Héctor Bermúdez', role:'Operador de estación',
+       txt:'Pide un permiso de trabajo en caliente en el patio de tanques y registra la medición de gases.',
+       steps:['Exige la medición de gases antes de emitir','Valida LEL 0 %, O₂ 20,9 % y H₂S 0 ppm','Cruza los cursos del equipo','Pide aprobación al supervisor'],
+       mail:{to:'Gloria Arango, supervisora de estación', subj:'PT-0318 espera tu aprobación', body:'Héctor Bermúdez solicita trabajo en caliente en el patio de tanques.\nMedición de gases dentro de límites. Vigía y extintor asignados.\n[Aprobar]   [Ver PDF]'},
+       saved:25, apply:function(){ return []; }},
+      {t:'06:55', who:'Gloria Arango', role:'Supervisora de estación',
+       txt:'Aprueba el permiso desde el celular después de verificar el área.',
+       steps:['Registra la aprobación','Activa el permiso con remedición cada 2 horas','Confirma a Héctor'],
+       mail:{to:'Héctor Bermúdez', subj:'PT-0318 aprobado: remedir gases cada 2 horas', body:'Aprobado por Gloria Arango a las 6:55 a. m.\nEl sistema te recordará la remedición de gases a las 8:55 a. m.'},
+       saved:10, apply:function(){ S.perm+=1; return ['perm']; }},
+      {t:'09:30', who:'Jairo Quintero', role:'Inspector HSEQ',
+       txt:'En el recorrido encuentra goteo en una brida de la línea de recibo, con foto.',
+       steps:['Guarda la inspección con la foto','Abre la acción de mejora AM-112','Avisa a mantenimiento y a ambiental','Pide kit antiderrames en el punto'],
+       mail:{to:'Mantenimiento · cc Ambiental', subj:'AM-112: goteo en brida de línea de recibo', body:'Goteo en brida de la línea de recibo (foto adjunta). Contenido con kit antiderrames.\nResponsable: Mantenimiento. Plazo: hoy, antes del cierre de turno.'},
+       saved:30, apply:function(){ S.acc+=1; S.rep+=1; return ['acc','rep']; }},
+      {t:'11:10', who:'Ricardo Peña', role:'Conductor de carrotanque',
+       txt:'Hace el preoperacional antes del cargue y marca un extintor del vehículo vencido.',
+       steps:['Registra la inspección','Detecta una novedad crítica','Bloquea el cargue del carrotanque','Avisa al despachador y al líder del PESV'],
+       mail:{to:'Despachador · cc Líder del PESV', subj:'Cargue bloqueado: extintor vencido en carrotanque', body:'Ricardo Peña reportó un extintor vencido en su vehículo.\nNo se carga hasta reemplazarlo y volver a pasar el preoperacional.'},
+       saved:20, apply:function(){ S.rep+=1; return ['rep']; }},
+      {t:'14:30', who:'Cuadrilla contratista', role:'6 personas de mantenimiento',
+       txt:'Llegan a la estación. Cada uno hace la inducción por QR y adjunta seguridad social y certificados.',
+       steps:['Valida seguridad social','Revisa certificados de alturas y H₂S','Autoriza a 5, rechaza a 1 con el certificado vencido','Avisa al interventor del contrato'],
+       mail:{to:'Interventor del contrato · cc Contratista', subj:'Ingreso de cuadrilla: 5 autorizados, 1 rechazado', body:'5 personas cumplen requisitos y quedan autorizadas.\n1 persona con certificado de H₂S vencido no puede ingresar hasta renovarlo.'},
+       saved:40, apply:function(){ S.cap=90; return ['cap']; }},
+      {t:'17:30', who:'Sistema', role:'Cierre del día',
+       txt:'Arma el resumen del día y lo envía a gerencia y al cliente operador. Nadie copió un solo dato.',
+       steps:['Consolida lo del día','Calcula indicadores','Envía el resumen'],
+       mail:{to:'Gerencia · cc Cliente operador', subj:'Resumen HSEQ de la estación, martes', body:'3 permisos activos · 1 acción nueva (brida línea de recibo)\n2 reportes · 1 carrotanque retenido · 1 contratista rechazado\n90 % del personal con cursos al día · 0 accidentes · 0 derrames'},
+       saved:45, apply:function(){ return []; }}
+    ]},
+    oficinas:{company:'Andes Servicios Contables S.A.S.', base:{perm:0,acc:2,rep:0,cap:85}, events:[
+      {t:'07:00', who:'Sistema', role:'Revisión diaria automática',
+       txt:'El curso de primeros auxilios de Laura Gil, brigadista del piso 2, venció ayer.',
+       steps:['Lee la matriz de la brigada','Detecta el vencimiento','Reserva cupo y avisa a Laura y al coordinador'],
+       mail:{to:'Laura Gil · cc Coordinador de brigada', subj:'Tu curso de primeros auxilios venció', body:'Laura, tu certificado de primeros auxilios venció ayer.\nTe reservamos cupo el miércoles. El piso 2 queda con un brigadista mientras tanto.'},
+       saved:20, apply:function(){ return []; }},
+      {t:'08:30', who:'Mauricio León', role:'Contratista de aire acondicionado',
+       txt:'En recepción escanea un QR, hace la inducción de contratistas y adjunta su planilla de seguridad social.',
+       steps:['Califica la inducción','Valida la seguridad social','Genera el certificado','Autoriza el ingreso'],
+       mail:{to:'Mauricio León · cc Recepción', subj:'Ingreso autorizado: inducción aprobada', body:'Mauricio, aprobaste la inducción para contratistas.\nSeguridad social vigente. Puedes ingresar con este correo.'},
+       saved:25, apply:function(){ return []; }},
+      {t:'09:10', who:'Mauricio León', role:'Contratista de aire acondicionado',
+       txt:'Pide un permiso de trabajo en alturas para cambiar una unidad en la terraza.',
+       steps:['Verifica que todo esté marcado','Cruza su curso de alturas','Genera el PDF PT-0012','Pide aprobación a administración'],
+       mail:{to:'Rocío Méndez, coordinadora administrativa', subj:'PT-0012 espera tu aprobación', body:'Mauricio León solicita trabajo en alturas en la terraza.\nCurso de alturas vigente. Punto de anclaje verificado.\n[Aprobar]   [Ver PDF]'},
+       saved:25, apply:function(){ return []; }},
+      {t:'09:20', who:'Rocío Méndez', role:'Coordinadora administrativa',
+       txt:'Aprueba el permiso con un clic desde el correo.',
+       steps:['Registra la aprobación','Activa el permiso','Confirma a Mauricio'],
+       mail:{to:'Mauricio León', subj:'PT-0012 aprobado: puedes iniciar', body:'Aprobado por Rocío Méndez a las 9:20 a. m.\nCiérralo al terminar desde el mismo enlace.'},
+       saved:10, apply:function(){ S.perm+=1; return ['perm']; }},
+      {t:'11:45', who:'Daniela Cruz', role:'Analista contable',
+       txt:'Reporta una silla con el espaldar suelto y un cable atravesado bajo su escritorio.',
+       steps:['Recibe el reporte','Abre la acción de mejora AM-009','Asigna a servicios generales con plazo'],
+       mail:{to:'Servicios generales · cc Daniela Cruz', subj:'AM-009: silla dañada y cable suelto, puesto 2-14', body:'Daniela Cruz reportó una silla con el espaldar suelto y un cable atravesado.\nResponsable: Servicios generales. Plazo: jueves.'},
+       saved:15, apply:function(){ S.acc+=1; S.rep+=1; return ['acc','rep']; }},
+      {t:'15:00', who:'Sistema', role:'Comité COPASST',
+       txt:'Envía la citación a la reunión mensual del COPASST con la agenda y el acta prellenada con los indicadores del mes.',
+       steps:['Consolida los indicadores del mes','Prepara la agenda y el acta','Envía la citación a los integrantes'],
+       mail:{to:'Integrantes del COPASST', subj:'Reunión mensual del COPASST: jueves 8:00 a. m.', body:'Adjuntamos la agenda y el acta con los indicadores del mes ya cargados.\nSi no puedes asistir, avisa a tu suplente desde este correo.'},
+       saved:40, apply:function(){ return []; }},
+      {t:'17:30', who:'Sistema', role:'Cierre del día',
+       txt:'Arma el resumen del día y lo envía a gerencia. Nadie copió un solo dato.',
+       steps:['Consolida lo del día','Calcula indicadores','Envía el resumen'],
+       mail:{to:'Gerencia', subj:'Resumen SST del martes', body:'1 permiso activo (contratista en terraza) · 1 acción nueva\n1 contratista inducido · 1 brigadista con curso por renovar\nReunión del COPASST convocada · 0 accidentes'},
+       saved:45, apply:function(){ return []; }}
+    ]}
+  };
+  var sector='construccion', EV=[], R=[];
 
-  var rows=$('rows'), R=[];
-  EV.forEach(function(e){
-    var r=el('div','row pending');
-    r.appendChild(el('div','t',e.t));
-    var w=el('div','w'); w.appendChild(el('b','',e.who)); w.appendChild(el('small','',e.role)); r.appendChild(w);
-    var what=el('div','what'); what.appendChild(el('p','',e.txt));
-    what.appendChild(el('p','sys','El sistema'));
-    var ol=el('ol'), lis=[];
-    e.steps.forEach(function(s){ var li=el('li','',s); lis.push(li); ol.appendChild(li); });
-    what.appendChild(ol); r.appendChild(what);
-    rows.appendChild(r); R.push({r:r,lis:lis});
-  });
+  function build(){
+    var rows=$('rows'); rows.textContent=''; R=[];
+    EV=SECTORS[sector].events;
+    $('sim-company').textContent=SECTORS[sector].company;
+    EV.forEach(function(e){
+      var r=el('div','row pending');
+      r.appendChild(el('div','t',e.t));
+      var w=el('div','w'); w.appendChild(el('b','',e.who)); w.appendChild(el('small','',e.role)); r.appendChild(w);
+      var what=el('div','what'); what.appendChild(el('p','',e.txt));
+      what.appendChild(el('p','sys','El sistema'));
+      var ol=el('ol'), lis=[];
+      e.steps.forEach(function(s){ var li=el('li','',s); lis.push(li); ol.appendChild(li); });
+      what.appendChild(ol); r.appendChild(what);
+      rows.appendChild(r); R.push({r:r,lis:lis});
+    });
+  }
 
   function addMail(e, row){
     var list=$('mails'), empty=list.querySelector('.empty'); if(empty) empty.remove();
@@ -539,10 +710,11 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
   }
   function reset(){
     clearTimeout(timer); running=false; idx=0;
+    base=Object.assign({min:0,mail:0},SECTORS[sector].base);
     S=Object.assign({},base); S.perm+=extraPerm;
-    R.forEach(function(it){ it.r.className='row pending'; it.lis.forEach(function(l){ l.classList.remove('on'); }); var m=it.r.querySelector('.row-mail'); if(m) m.remove(); });
+    build();
     $('mails').innerHTML=''; $('mails').appendChild(el('li','empty','Todavía nada. Dale reproducir.'));
-    $('clock').textContent='05:59'; $('sim-end').hidden=true; paint(); label();
+    $('clock').textContent='--:--'; $('sim-end').hidden=true; paint(); label();
   }
   function toggle(){
     if(running){ running=false; clearTimeout(timer); label(); return; }
@@ -550,6 +722,14 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     R[idx].lis.forEach(function(l){ l.classList.remove('on'); });
     running=true; label(); step();
   }
+  var tabs=[].slice.call(document.querySelectorAll('.sector'));
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      sector=b.getAttribute('data-sector');
+      tabs.forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      reset();
+    });
+  });
   $('play').addEventListener('click',toggle);
   $('reset').addEventListener('click',reset);
   $('speed').addEventListener('click',function(){ fast=!fast; this.textContent = fast ? 'Ir más despacio' : 'Ir más rápido'; this.setAttribute('aria-pressed',String(fast)); });
@@ -557,6 +737,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     $('simulacion').scrollIntoView({behavior: reduce?'auto':'smooth'});
     if(!running) setTimeout(toggle, reduce?0:600);
   });
+  reset();
 
   /* Permiso de prueba */
   var seq=148, form=$('permit'), flow=[].slice.call($('flow').children);
@@ -579,7 +760,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     (function go(){
       if(i<flow.length){ flow[i].classList.add('on'); i++; setTimeout(go, reduce?0:500); return; }
       out.hidden=false;
-      out.appendChild(el('small','','Correo enviado a Andrés Gómez, residente · '+hh));
+      out.appendChild(el('small','','Correo enviado a Andrés Gómez, jefe del área · '+hh));
       out.appendChild(el('b','','Permiso '+id+' espera tu aprobación'));
       out.appendChild(el('p','', name+' solicita '+tipo.toLowerCase()+' en '+lugar+'. Todas las verificaciones están en SÍ.'));
       var b=el('button','ok-btn','Aprobar como Andrés'); b.type='button';
