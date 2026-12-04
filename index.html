@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HSEQLAB · Demo de automatización HSEQ</title>
 <meta name="description" content="Automatización HSEQ dentro de Google Workspace o Microsoft 365, y asesoría en SST, seguridad vial y sistemas integrados de gestión. Holman Moreno.">
+<meta property="og:title" content="HSEQLAB · Automatización y asesoría HSEQ">
+<meta property="og:description" content="Permisos, inspecciones, vencimientos e indicadores funcionando solos en Google Workspace o Microsoft 365. Asesoría en SST, PESV e ISO.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -91,8 +94,8 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
 <section class="hero" id="inicio"><div class="wrap">
   <div>
     <p class="kicker">Para responsables de SST, HSEQ y calidad</p>
-    <h1>Que el sistema persiga las fechas, no tú</h1>
-    <p class="lead">Permisos, inspecciones, vencimientos, reportes e indicadores <mark>funcionando solos dentro de tu cuenta de Google o Microsoft 365</mark>. Sin comprar otro software.</p>
+    <h1>Automatiza tu gestión HSEQ sin comprar otro software</h1>
+    <p class="lead">Que el sistema persiga las fechas, no tú. Permisos de trabajo, inspecciones, vencimientos de cursos y de vehículos, reportes e indicadores <mark>funcionando solos dentro de tu cuenta de Google o Microsoft 365</mark>.</p>
     <p class="lead">Abajo hay un día de trabajo simulado en una empresa ficticia. Dale reproducir y mira qué hace el sistema mientras la gente trabaja.</p>
     <div class="actions">
       <button class="btn" type="button" id="hero-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver el día simulado</button>
@@ -166,6 +169,9 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
   .row-mail{display:block}
 }
 
+.sim-end{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border:2px solid var(--ink);background:var(--hl);padding:14px 16px;margin-bottom:16px}
+.sim-end[hidden]{display:none}
+.sim-end p{max-width:70ch}
 .inbox{border:1px solid var(--rule);background:var(--sheet);position:sticky;top:12px}
 .inbox-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid var(--rule);font-weight:600}
 .inbox-head span{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
@@ -205,6 +211,10 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     <div id="k-min" class="em"><b>0 min</b><span>Trabajo manual ahorrado</span></div>
   </div>
 
+  <div class="sim-end" id="sim-end" hidden>
+    <p><b>Ese día el sistema ahorró <span id="end-min">2 h 45 min</span> de trabajo manual y envió <span id="end-mail">8</span> correos sin que nadie los escribiera.</b> ¿Cuántas horas a la semana pierde tu equipo persiguiendo formatos, vencimientos e indicadores?</p>
+    <a class="btn" href="#contacto">Cuéntame tu caso</a>
+  </div>
   <div class="cols">
     <div class="log">
       <div class="log-head"><span>Hora</span><span>Quién</span><span>Qué pasó y qué hizo el sistema</span></div>
@@ -278,11 +288,11 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
       <div class="checks">
         <label class="ck"><span>Análisis de riesgos revisado con el equipo</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
         <label class="ck"><span>EPP completo y en buen estado</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
-        <label class="ck"><span>Personal con curso vigente</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
+        <label class="ck"><span>Personal con curso vigente</span><span class="si">SÍ <input type="checkbox" class="v" id="v-curso"></span></label>
         <label class="ck"><span>Área señalizada y aislada</span><span class="si">SÍ <input type="checkbox" class="v"></span></label>
       </div>
       <div class="f-foot"><p class="err" id="err" role="alert"></p><button class="btn" type="submit">Emitir permiso</button></div>
-      <div class="stamp blue" id="stamp" aria-hidden="true">Emitido<small id="stamp-sub"></small></div>
+      <div class="stamp blue" id="stamp" aria-hidden="true"><span id="stamp-txt">Emitido</span><small id="stamp-sub"></small></div>
     </form>
     <div class="flow" aria-live="polite">
       <h3>Lo que pasa al enviarlo</h3>
@@ -345,6 +355,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
         <dt>Permisos de trabajo digitales</dt><dd>Verificaciones obligatorias, aprobación desde el celular y PDF numerado.</dd>
         <dt>Inspecciones y reportes con QR</dt><dd>Con foto desde campo; la acción de mejora se crea sola, con responsable y plazo.</dd>
         <dt>Alertas de vencimientos</dt><dd>Cursos, exámenes médicos, extintores, documentos de vehículos.</dd>
+        <dt>Seguridad vial en el día a día</dt><dd>Preoperacionales desde el celular, bloqueo del vehículo con novedad crítica y alertas de SOAT, revisión técnico-mecánica y licencias.</dd>
         <dt>Indicadores y tableros</dt><dd>Accidentalidad, plan de trabajo, PESV y objetivos del sistema, siempre al día.</dd>
       </dl>
     </div>
@@ -368,13 +379,26 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
 .end .btn{background:var(--hl);color:var(--ink);border-color:var(--hl);margin-top:22px}
 .end .btn:hover{background:#fff}
 .end .num{font-family:var(--mono);font-size:22px}
+.topic{display:grid;gap:6px;margin-top:22px;max-width:440px}
+.topic label{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#c8d0d8}
+.topic select{min-height:48px;padding:8px 12px;border:1px solid rgba(255,255,255,.4);background:#1f2d3b;color:#fff;border-radius:2px;font-size:16px}
+.topic + .btn{margin-top:14px}
 .end .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font-size:13px;color:#8f9ba6}
 </style>
 <section class="end" id="contacto"><div class="wrap">
   <div>
     <h2>Cuéntame qué te quita más tiempo</h2>
     <p>Llevo más de diez años en HSEQ, en campo, en riesgos laborales, en construcción y en consultoría. Empecé automatizando mi propio trabajo con las herramientas que la empresa ya pagaba. Hoy lo hago para otros equipos: hablamos 30 minutos, te muestro cómo quedaría con tus formatos y lo dejamos funcionando en tu cuenta.</p>
-    <a class="btn" href="https://wa.me/573183118093?text=Hola%20Holman%2C%20vi%20la%20demo%20de%20HSEQLAB%20y%20quiero%20saber%20m%C3%A1s">Escribir por WhatsApp</a>
+    <div class="topic">
+      <label for="tema">¿Qué quieres resolver primero?</label>
+      <select id="tema">
+        <option value="automatizar mi gestión HSEQ en Google Workspace o Microsoft 365">Automatización en Google Workspace o Microsoft 365</option>
+        <option value="el SG-SST (Decreto 1072 y Resolución 0312)">SG-SST · Decreto 1072 y Resolución 0312</option>
+        <option value="el PESV (Resolución 40595 de 2022)">Seguridad vial · PESV</option>
+        <option value="los sistemas integrados (ISO 9001, 14001 y 45001)">Sistemas integrados · ISO 9001, 14001 y 45001</option>
+      </select>
+    </div>
+    <a class="btn" id="wa-end" href="https://wa.me/573183118093?text=Hola%20Holman%2C%20vi%20la%20demo%20de%20HSEQLAB%20y%20quiero%20saber%20m%C3%A1s">Escribir por WhatsApp</a>
   </div>
   <div>
     <p class="num">318 311 8093</p>
@@ -427,6 +451,11 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
      steps:['Lee la matriz de capacitaciones','Detecta el vencimiento','Reserva cupo y avisa a Diego y a su jefe'],
      mail:{to:'Diego Ramírez · cc Jefe de obra', subj:'Tu curso de alturas vence el lunes', body:'Diego, tu certificado de trabajo en alturas vence en 5 días.\nTe reservamos cupo el jueves a las 7:00 a. m. Si no puedes, responde este correo.'},
      saved:20, apply:function(){ S.cap=92; return ['cap']; }},
+    {t:'06:40', who:'Carlos Mejía', role:'Conductor de la camioneta 04',
+     txt:'Hace la inspección preoperacional desde el celular y marca los frenos con novedad.',
+     steps:['Registra la inspección','Detecta una novedad crítica','Bloquea la camioneta 04 para salir','Avisa a mantenimiento y al líder del PESV'],
+     mail:{to:'Mantenimiento · cc Líder PESV', subj:'Camioneta 04 bloqueada: frenos con novedad', body:'Carlos Mejía reportó novedad en frenos en el preoperacional de las 6:40 a. m.\nLa camioneta queda fuera de servicio hasta que mantenimiento la libere.\nDe paso: el SOAT de la camioneta 02 vence en 12 días.'},
+     saved:20, apply:function(){ S.rep+=1; S.acc+=1; return ['rep','acc']; }},
     {t:'07:10', who:'Marcela Ortiz', role:'Supervisora de obra',
      txt:'Desde el celular diligencia un permiso de trabajo en caliente para soldar la baranda del piso 3.',
      steps:['Verifica que todo esté marcado','Cruza los cursos del equipo','Genera el PDF PT-0148','Pide aprobación al residente'],
@@ -455,7 +484,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     {t:'17:30', who:'Sistema', role:'Cierre del día',
      txt:'Arma el resumen del día y lo envía a gerencia. Nadie copió un solo dato.',
      steps:['Consolida lo del día','Calcula indicadores','Envía el resumen'],
-     mail:{to:'Gerencia', subj:'Resumen HSEQ del martes', body:'3 permisos activos · 1 acción nueva (extintor bodega 2)\n2 reportes de trabajadores · 1 inducción\n93 % del personal con cursos al día · 0 accidentes'},
+     mail:{to:'Gerencia', subj:'Resumen HSEQ del martes', body:'3 permisos activos · 2 acciones nuevas (camioneta 04, extintor bodega 2)\n3 reportes de trabajadores · 1 inducción\n93 % del personal con cursos al día · 0 accidentes'},
      saved:45, apply:function(){ return []; }}
   ];
 
@@ -493,7 +522,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     $('play').querySelector('span').textContent = running ? 'Pausar' : (idx>=EV.length ? 'Ver de nuevo' : (idx ? 'Continuar' : 'Reproducir'));
   }
   function step(){
-    if(idx>=EV.length){ running=false; label(); return; }
+    if(idx>=EV.length){ running=false; label(); $('end-min').textContent=Math.floor(S.min/60)+' h '+(S.min%60)+' min'; $('end-mail').textContent=S.mail; $('sim-end').hidden=false; return; }
     var e=EV[idx], it=R[idx], k=0;
     it.r.className='row active'; $('clock').textContent=e.t;
     if(window.innerWidth<700 && !reduce) it.r.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -513,7 +542,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     S=Object.assign({},base); S.perm+=extraPerm;
     R.forEach(function(it){ it.r.className='row pending'; it.lis.forEach(function(l){ l.classList.remove('on'); }); var m=it.r.querySelector('.row-mail'); if(m) m.remove(); });
     $('mails').innerHTML=''; $('mails').appendChild(el('li','empty','Todavía nada. Dale reproducir.'));
-    $('clock').textContent='05:59'; paint(); label();
+    $('clock').textContent='05:59'; $('sim-end').hidden=true; paint(); label();
   }
   function toggle(){
     if(running){ running=false; clearTimeout(timer); label(); return; }
@@ -535,12 +564,14 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
     ev.preventDefault();
     var err=$('err'), name=$('resp').value.trim(), miss=[].slice.call(form.querySelectorAll('.v')).filter(function(c){return !c.checked;}).length;
     if(!name){ err.textContent='Escribe el nombre del responsable.'; $('resp').focus(); return; }
+    var critico=/alturas|confinado|eléctrico/i.test($('tipo').value);
+    if(critico && !$('v-curso').checked){ err.textContent='Bloqueo preventivo: para '+$('tipo').value.toLowerCase()+' no se autoriza la tarea sin la certificación vigente de todo el personal. El sistema avisaría al coordinador HSEQ.'; return; }
     if(miss){ err.textContent='Falta'+(miss>1?'n ':' ')+miss+' verificaci'+(miss>1?'ones':'ón')+'. Sin eso el permiso no sale.'; return; }
     err.textContent='';
     seq++; var id='PT-0'+seq, tipo=$('tipo').value, lugar=$('lugar').value.trim()||'sin lugar';
     var t=new Date(), hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
     $('pt-num').textContent='N.º '+id;
-    var st=$('stamp'); st.className='stamp blue'; st.firstChild.nodeValue='Emitido'; $('stamp-sub').textContent=id+' · '+hh;
+    var st=$('stamp'); st.className='stamp blue'; $('stamp-txt').textContent='Emitido'; $('stamp-sub').textContent=id+' · '+hh;
     void st.offsetWidth; st.classList.add('show');
     var out=$('out'); out.hidden=true; out.textContent='';
     flow.forEach(function(l){ l.classList.remove('on'); });
@@ -554,7 +585,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
       var b=el('button','ok-btn','Aprobar como Andrés'); b.type='button';
       b.addEventListener('click',function(){
         b.disabled=true; b.textContent='Aprobado';
-        st.className='stamp green'; st.firstChild.nodeValue='Aprobado'; $('stamp-sub').textContent='A. Gómez · '+hh;
+        st.className='stamp green'; $('stamp-txt').textContent='Aprobado'; $('stamp-sub').textContent='A. Gómez · '+hh;
         void st.offsetWidth; st.classList.add('show');
         extraPerm++; S.perm++; paint(['perm']);
         out.appendChild(el('p','', name.split(' ')[0]+' ya recibió la confirmación. Mira arriba: el indicador de permisos activos subió a '+S.perm+'.'));
@@ -562,6 +593,9 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;pad
       out.appendChild(b);
     })();
   });
+
+  function waLink(){ $('wa-end').href='https://wa.me/573183118093?text='+encodeURIComponent('Hola Holman, vi la demo de HSEQLAB. Me interesa '+$('tema').value+'.'); }
+  $('tema').addEventListener('change', waLink); waLink();
 
   paint(); label();
 })();
